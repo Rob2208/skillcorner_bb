@@ -10,14 +10,14 @@ probability that an average player makes a given shot. SkillCorner’s
 recent [Shot Quality
 series](https://skillcorner.com/articles/shot-quality-series-a-player-season-in-numbers)
 is a great example. It separates two ways of improving: Jean Montero
-raised his shot quality (34.7 → 40.2) by changing his “shot diet”, while
-Tarik Biberovic kept the same “diet” but went from shooting “at” his
-shot quality to 11 points “above” it.
+raised his shot quality (34.7 $\to$ 40.2) by changing his “shot diet”,
+while Tarik Biberovic kept the same “diet” but went from shooting “at”
+his shot quality to 11 percentage points “above” it.
 
 But did Montero’s shot diet really change? Were Biberovic’s months “at”
 his shot quality a genuine slump, or just noise? Point estimates of SQ,
-or of FG% minus SQ, cannot answer these questions. Answering them
-requires uncertainty quantification. In this project, we add uncertainty
+or of FG% minus SQ, cannot answer these questions; that requires
+uncertainty quantification. In this project, we add uncertainty
 estimates for several scenarios and analyze whether changes in shot
 quality and shot making exceed what we would expect from noise alone.
 
@@ -42,19 +42,18 @@ Figure 1 makes that clear: take Robertson as example. His shot quality
 is 33.6%, the lowest in the sample, with a 95% interval from 29.5% to
 37.7%: we know quite precisely that he takes difficult shots. He made
 60% of them, a shot making of +26 percentage points (pp), but its 95%
-interval runs from +3 to +50 pp: how well he actually shoots remains
-largely open. His teammate Pierre Pelos shows the reverse picture: the
-easiest shots in the sample (SQ 51.3%, 95% interval 41.7% to 60.8%) and
-a shot making of -11 pp (95% interval -35 to +13 pp). Their shot quality
+interval runs from +3 to +50 pp: his shooting skill remains largely
+open. His teammate Pierre Pelos shows the reverse picture: the easiest
+shots in the sample (SQ 51.3%, 95% interval 41.7% to 60.8%) and a shot
+making of -11 pp (95% interval -35 to +13 pp). Their shot quality
 clearly differs: the intervals do not even overlap. Their shot-making
 intervals overlap widely, so whether their shot making differs is far
 less clear.
 
 The same pattern holds for every player in Figure 1: the interval for
 shot making is typically about three times as long as the interval for
-shot quality (between 1.5 and 6 times, depending on the player). Only
-Robertson’s shot making is nominally different from zero (but not
-anymore once accounting for multiple testing).
+shot quality. Only Robertson’s shot making is nominally different from
+zero (but not after correcting for multiple testing).
 
 ## Method
 
@@ -66,8 +65,8 @@ the analysis uses SkillCorner’s SQ.
 
 We provide intervals and p-values[^1] for four quantities: shot quality
 and shot making per player (or any other group, e.g., team), and the
-change of either in each between two periods (e.g. two games, or two
-halves of a season).
+change in either between two periods (e.g. two games, or two halves of a
+season).
 
 **Shot quality** and its change are averages of SQ values, so standard
 t-intervals apply directly. They are conditional on the games observed,
@@ -77,8 +76,8 @@ since shots in the same game share opponent and context.
 so we offer three options:
 
 - **Naive**: normal approximation with the Bernoulli variance implied by
-  SQ. Fast and transparent; ignores the SQ model’s own estimation error,
-  which only matters for large samples.
+  SQ. Ignores the SQ model’s own estimation error, which only matters
+  for large samples.
 - **Parametric bootstrap**: outcomes re-simulated from SQ. No normal
   approximation, so better for few shots, and intervals can be
   asymmetric; it breaks down for a player at 0% or 100%.
@@ -86,10 +85,8 @@ so we offer three options:
   $\sum_i (Y_i - \hat h_i)(X_i - \hat f_i)$ with a cross-fitted
   propensity $\hat f = P(X = 1 \mid Z)$, building on my earlier work on
   residualized shooting skill ([Bajons and Kook
-  2025](#ref-bajons2025rGAX), see
-  [link](https://arxiv.org/abs/2509.20083)). It stays valid with
-  machine-learning SQ models, but its advantage only shows with large
-  samples.
+  2025](#ref-bajons2025rGAX)). Valid with machine-learning SQ models,
+  but its advantage only shows with large samples.
 
 ## Use case: October vs May
 
@@ -110,32 +107,28 @@ That is the story of “a player who found his shot”.
 The change is **+42 pp, but the 95% interval runs from about 0 to +84**.
 All three methods agree on this picture: p = 0.05 (naive), 0.07
 (bootstrap), 0.04 (residualized). After correcting for the five players,
-and keeping in mind that he was chosen *because* his swing was the
-largest, the evidence is weak: maybe something changed, but 16 shots
-cannot reliably tell. His shot quality barely moved (-3.5 pp), yet even
-that interval is wide, because his shots mix rim attempts and threes;
-for the other four players, shot-quality changes are 2.5-4 times more
-precise than shot-making changes.
+the evidence is weak: maybe something changed, but 16 shots cannot
+reliably tell. His shot quality barely moved (-3.5 pp), yet even that
+interval is wide, because his shots mix rim attempts and threes; for the
+other four players, shot-quality changes are 2.5-4 times more precise
+than shot-making changes.
 
 The takeaway: a narrative built on a few games needs an interval next to
-it. At team level, with 60-130 shots (max two games per team), the first
-effects appear (San Pablo Burgos with p = 0.005-0.016 depending on the
-method, although not surving multiple correction for the 17 teams with p
-= 0.08-0.27).
+it. At team level, the first effects appear (San Pablo Burgos with p =
+0.005-0.016 depending on the method, although not surviving
+multiple-testing correction for the 17 teams with p = 0.08-0.27).
 
 ## Open-source potential
 
-The inference layer is sport-agnostic: The inference layer is
-sport-agnostic: it takes any table with an outcome (e.g. `made`), an
-out-of-sample expected value (e.g. `sq`) and a grouping column
-(e.g. `player`).
+The inference layer is sport-agnostic: it takes any table with an
+outcome (e.g. `made`), an out-of-sample expected value (e.g. `sq`) and a
+grouping column (e.g. `player`).
 
 ``` python
 from skillcorner_bb import inference as inf
 
 inf.over_expected(shots, "made", "sq", group="player", method="bootstrap", adjust="holm")
 inf.over_expected_change(shots, "made", "sq", group="player", period="game", levels=(g1, g2))
-inf.expected_rate(shots, "sq", group="player")
 ```
 
 Nothing in these functions is basketball-specific: the same calls work
@@ -143,12 +136,12 @@ for finishing (goals minus xG) and goalkeeping (goals prevented) in
 football or ice hockey, or for quarterback completion percentage over
 expected in American football. Next steps:
 
-- **more inferential procedures**, e.g. method=“exact”, using the fact
+- **more inferential procedures**, e.g. method=`exact`, using the fact
   that the number of makes follows a Poisson-binomial distribution given
   the SQ values;
 
 - **worked examples for other sports**, e.g. finishing in football with
-  tracking and event data and xG;
+  tracking/ event data and xG;
 
 - **a standalone package**, or a contribution to an existing sports
   analytics library.
@@ -164,7 +157,7 @@ python scripts/fit_sq_models.py                 # optional: our own SQ models
 ```
 
 Every number in this README is written to
-`outputs/tables/key_numbers.json`. Code: MIT licence (`LICENSE.md`).
+`outputs/tables/key_numbers.json`. Code: MIT license (`LICENSE.md`).
 Data: SkillCorner open data, not included.
 
 ## References
