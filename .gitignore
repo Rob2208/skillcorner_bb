@@ -1,3 +1,9 @@
 *.pyc
 *.pyo
 __pycache__/
+
+conda_skillcorner_bb/
+
+environment.yml
+
+old_structure/

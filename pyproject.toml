@@ -1,5 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "skillcorner_bb"
 version = "0.1.0"
-requires-python = ">= 3.12.16"
-dependencies = []
+description = "Shot Quality models and rqSI inference on SkillCorner basketball open data"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "xgboost",
+    "pygam>=0.12",
+    "matplotlib",
+    "joblib",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
