@@ -50,7 +50,7 @@ for d in (CACHE_DIR, TABLE_DIR, FIG_README, FIG_VIDEO):
     d.mkdir(parents=True, exist_ok=True)
 
 EXPECTED = "sq_skillcorner"                        # expected-value column used throughout
-USE_TRACKING = True                                # tracking features in Z (needs `git lfs pull`)
+USE_TRACKING = True                                # tracking features in Z (needs `git lfs pull`), relevant when more data available
 Z = skc.feature_sets(USE_TRACKING)["small"].columns()   # context features for "residualized"
 PROPENSITY = "ridge"                               # propensity model for "residualized"
 METHODS = ["naive", "bootstrap", "residualized"]

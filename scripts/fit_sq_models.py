@@ -35,9 +35,9 @@ OUT = ROOT / "outputs" / "sq_models"
 OUT.mkdir(parents=True, exist_ok=True)
 CACHE_DIR = ROOT / "outputs" / "cache"
 
-USE_TRACKING = True
+USE_TRACKING = True            # tracking probably necessary when more data available, this project: small data set -> small/no effect
 LEARNERS = ["xgb", "gam"]
-FEATURE_SETS = ["location", "small"]       # add "extensive" for the full set (slower)
+FEATURE_SETS = ["location", "small","extensive"]       # to be faster: remove "extensive" from the list
 TUNE = True                                # nested tuning (False: default hyperparameters, fast)
 N_JOBS = 2
 SEED = 0
