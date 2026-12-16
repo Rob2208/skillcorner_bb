@@ -56,4 +56,55 @@ shot quality (between 1.5 and 6 times, depending on the player). Only
 Robertson’s shot making is nominally different from zero (but not
 anymore once accounting for multiple testing).
 
+## Method
+
+Everything works with **any** expected-value model. We fitted our own SQ
+model (cross-fitted GAMs and gradient boosting with event and tracking
+features), but with ~1,300 shots it cannot match SkillCorner’s model
+(log-loss TODO vs 0.614, AUC TODO vs 0.71), so the analysis uses
+SkillCorner’s SQ.
+<!-- A calibration check shows it is well calibrated for this league (offset +1.2 points, CI −1.3 to +3.7). -->
+
+We provide intervals and p-values[^1] for four quantities: shot quality
+and shot making per player (or any other group, e.g., team), and the
+change of either in each between two periods (e.g. two games, or two
+halves of a season).
+
+**Shot quality** and its change are averages of SQ values, so standard
+t-intervals apply directly. They are conditional on the games observed,
+since shots in the same game share opponent and context.
+
+**Shot making** and its change involve the random outcome of every shot,
+so we offer three options:
+
+- **Naive**: normal approximation with the Bernoulli variance implied by
+  SQ. Fast and transparent; ignores the SQ model’s own estimation error,
+  which only matters for large samples.
+- **Parametric bootstrap**: outcomes re-simulated from SQ. No normal
+  approximation, so better for few shots, and intervals can be
+  asymmetric; it breaks down for a player at 0% or 100%.
+- **Residualized**: the statistic
+  $\sum_i (Y_i - \hat h_i)(X_i - \hat f_i)$ with a cross-fitted
+  propensity $\hat f = P(X = 1 \mid Z)$, building on my earlier work on
+  residualized shooting skill ([Bajons and Kook
+  2025](#ref-bajons2025rGAX), see
+  [link](https://arxiv.org/abs/2509.20083)). It stays valid with
+  machine-learning SQ models, but its advantage only shows with large
+  samples; a small simulation in the repo shows when it pays off.
+
 ## References
+
+<div id="refs" class="references csl-bib-body hanging-indent">
+
+<div id="ref-bajons2025rGAX" class="csl-entry">
+
+Bajons, Robert, and Lucas Kook. 2025. *Rethinking Player Evaluation in
+Sports: Goals Above Expectation and Beyond*.
+<https://arxiv.org/abs/2509.20083>.
+
+</div>
+
+</div>
+
+[^1]: Multiple-testing corrections (Holm, Bonferroni,
+    Benjamini–Hochberg) are built in.
