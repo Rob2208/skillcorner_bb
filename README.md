@@ -1,7 +1,7 @@
 # Shot quality is fast, shot making is slow: Uncertainty quantification for ‘made-minus-expected’ metrics
 
 
-## The question
+## Motivation
 
 “Actual minus expected” is one of the most widely used ideas in sports
 analytics: goals minus xG, completion percentage over expected, or, in
@@ -14,10 +14,11 @@ raised his shot quality (34.7 → 40.2) by changing his “shot diet”, while
 Tarik Biberovic kept the same “diet” but went from shooting “at” his
 shot quality to 11 points “above” it.
 
-But are these changes real? Without uncertainty, we cannot tell whether
-Montero’s shot diet really changed, or whether Biberovic’s months “at”
-his shot quality were a genuine slump rather than ordinary noise. Point
-estimates alone cannot separate the two. This project adds the missing
-uncertainty.
+But did Montero’s shot diet really change? Were Biberovic’s months “at”
+his shot quality a genuine slump, or just noise? Point estimates of SQ,
+or of FG% minus SQ, cannot answer these questions. Answering them
+requires uncertainty quantification. In this project, we add uncertainty
+estimates for several scenarios and analyze whether changes in shot
+quality and shot making exceed what we would expect from noise alone.
 
 ## References
