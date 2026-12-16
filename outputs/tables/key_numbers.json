@@ -1,0 +1,35 @@
+{
+  "n_shots": 1313,
+  "calibration_offset_pp": 1.17,
+  "median_width_ratio_making_vs_quality": 2.9,
+  "players_holm_significant": 0,
+  "focus_player": "Trae Bell-Haynes",
+  "focus_change_pp": {
+    "naive": [
+      41.6,
+      -0.3,
+      83.5
+    ],
+    "residualized": [
+      45.2,
+      1.7,
+      88.6
+    ],
+    "bootstrap": [
+      41.6,
+      1.9,
+      78.1
+    ]
+  },
+  "focus_p": {
+    "naive": 0.052,
+    "residualized": 0.042,
+    "bootstrap": 0.069
+  },
+  "focus_p_holm": {
+    "naive": 0.259,
+    "residualized": 0.209,
+    "bootstrap": 0.344
+  },
+  "teams_holm_significant": []
+}
