@@ -65,12 +65,11 @@ the analysis uses SkillCorner’s SQ.
 
 We provide intervals and p-values[^1] for four quantities: shot quality
 and shot making per player (or any other group, e.g., team), and the
-change in either between two periods (e.g. two games, or two halves of a
-season).
+change in either between two periods (e.g., two games, or two halves of
+a season).
 
 **Shot quality** and its change are averages of SQ values, so standard
-t-intervals apply directly. They are conditional on the games observed,
-since shots in the same game share opponent and context.
+t-intervals apply directly. They are conditional on the games observed.
 
 **Shot making** and its change involve the random outcome of every shot,
 so we offer three options:
@@ -83,7 +82,7 @@ so we offer three options:
   asymmetric; it breaks down for a player at 0% or 100%.
 - **Residualized**: the statistic
   $\sum_i (Y_i - \hat h_i)(X_i - \hat f_i)$ with a cross-fitted
-  propensity $\hat f = P(X = 1 \mid Z)$, building on my earlier work on
+  propensity $\hat f = P(X = 1 \mid Z)$, building on our earlier work on
   residualized shooting skill ([Bajons and Kook
   2025](#ref-bajons2025rGAX)). Valid with machine-learning SQ models,
   but its advantage only shows with large samples.
@@ -121,8 +120,8 @@ multiple-testing correction for the 17 teams with p = 0.08-0.27).
 ## Open-source potential
 
 The inference layer is sport-agnostic: it takes any table with an
-outcome (e.g. `made`), an out-of-sample expected value (e.g. `sq`) and a
-grouping column (e.g. `player`).
+outcome (e.g., `made`), an out-of-sample expected value (e.g., `sq`) and
+a grouping column (e.g., `player`).
 
 ``` python
 from skillcorner_bb import inference as inf
@@ -136,11 +135,11 @@ for finishing (goals minus xG) and goalkeeping (goals prevented) in
 football or ice hockey, or for quarterback completion percentage over
 expected in American football. Next steps:
 
-- **more inferential procedures**, e.g. method=`exact`, using the fact
-  that the number of makes follows a Poisson-binomial distribution given
-  the SQ values;
+- **more inferential procedures**, e.g., `method="exact"`, using the
+  fact that the number of makes follows a Poisson-binomial distribution
+  given the SQ values;
 
-- **worked examples for other sports**, e.g. finishing in football with
+- **worked examples for other sports**, e.g., finishing in football with
   tracking/ event data and xG;
 
 - **a standalone package**, or a contribution to an existing sports
@@ -156,9 +155,8 @@ python scripts/shot_making_analysis.py          # all figures, tables and number
 python scripts/fit_sq_models.py                 # optional: our own SQ models
 ```
 
-Every number in this README is written to
-`outputs/tables/key_numbers.json`. Code: MIT license (`LICENSE.md`).
-Data: SkillCorner open data, not included.
+Code: MIT license (`LICENSE.md`). Data: SkillCorner open data, not
+included.
 
 ## References
 

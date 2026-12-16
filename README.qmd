@@ -33,15 +33,15 @@ The same pattern holds for every player in Figure 1: the interval for shot makin
 Everything works with **any** expected-value model. We fitted our own SQ model (cross-fitted GAMs and gradient boosting with event and tracking features), but with ~1,300 shots it cannot match SkillCorner's model, so the analysis uses SkillCorner's SQ. 
 <!-- A calibration check shows it is well calibrated for this league (offset +1.2 points, CI −1.3 to +3.7). -->
 
-We provide intervals and p-values^[Multiple-testing corrections (Holm, Bonferroni, Benjamini–Hochberg) are built in.] for four quantities: shot quality and shot making per player (or any other group, e.g., team), and the change in either between two periods (e.g. two games, or two halves of a season).
+We provide intervals and p-values^[Multiple-testing corrections (Holm, Bonferroni, Benjamini–Hochberg) are built in.] for four quantities: shot quality and shot making per player (or any other group, e.g., team), and the change in either between two periods (e.g., two games, or two halves of a season).
 
-**Shot quality** and its change are averages of SQ values, so standard t-intervals apply directly. They are conditional on the games observed, since shots in the same game share opponent and context.
+**Shot quality** and its change are averages of SQ values, so standard t-intervals apply directly. They are conditional on the games observed.
 
 **Shot making** and its change involve the random outcome of every shot, so we offer three options:
 
 - **Naive**: normal approximation with the Bernoulli variance implied by SQ. Ignores the SQ model's own estimation error, which only matters for large samples.
 - **Parametric bootstrap**: outcomes re-simulated from SQ. No normal approximation, so better for few shots, and intervals can be asymmetric; it breaks down for a player at 0% or 100%.
-- **Residualized**: the statistic $\sum_i (Y_i - \hat h_i)(X_i - \hat f_i)$ with a cross-fitted propensity $\hat f = P(X = 1 \mid Z)$, building on my earlier work on residualized shooting skill [@bajons2025rGAX]. Valid with machine-learning SQ models, but its advantage only shows with large samples.
+- **Residualized**: the statistic $\sum_i (Y_i - \hat h_i)(X_i - \hat f_i)$ with a cross-fitted propensity $\hat f = P(X = 1 \mid Z)$, building on our earlier work on residualized shooting skill [@bajons2025rGAX]. Valid with machine-learning SQ models, but its advantage only shows with large samples.
 
 ## Use case: October vs May
 
@@ -59,7 +59,7 @@ The takeaway: a narrative built on a few games needs an interval next to it. At 
 
 ## Open-source potential
 
-The inference layer is sport-agnostic: it takes any table with an outcome (e.g. `made`), an out-of-sample expected value (e.g. `sq`) and a grouping column (e.g. `player`).
+The inference layer is sport-agnostic: it takes any table with an outcome (e.g., `made`), an out-of-sample expected value (e.g., `sq`) and a grouping column (e.g., `player`).
 
 ```python
 from skillcorner_bb import inference as inf
@@ -71,9 +71,9 @@ inf.over_expected_change(shots, "made", "sq", group="player", period="game", lev
 Nothing in these functions is basketball-specific: the same calls work for finishing (goals minus xG) and goalkeeping (goals prevented) in football or ice hockey, or for quarterback completion percentage over expected in American football. 
 Next steps:
 
-- **more inferential procedures**, e.g. method=`exact`, using the fact that the number of makes follows a Poisson-binomial distribution given the SQ values;
+- **more inferential procedures**, e.g., `method="exact"`, using the fact that the number of makes follows a Poisson-binomial distribution given the SQ values;
 
-- **worked examples for other sports**, e.g. finishing in football with tracking/ event data and xG;
+- **worked examples for other sports**, e.g., finishing in football with tracking/ event data and xG;
 
 - **a standalone package**, or a contribution to an existing sports analytics library.
 
@@ -87,7 +87,7 @@ python scripts/shot_making_analysis.py          # all figures, tables and number
 python scripts/fit_sq_models.py                 # optional: our own SQ models
 ```
 
-Every number in this README is written to `outputs/tables/key_numbers.json`. Code: MIT license (`LICENSE.md`). Data: SkillCorner open data, not included.
+Code: MIT license (`LICENSE.md`). Data: SkillCorner open data, not included.
 
 
 ## References
