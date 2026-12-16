@@ -1,0 +1,8 @@
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+pygam>=0.12
+matplotlib
+joblib

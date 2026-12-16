@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: skillcorner_bb
+Version: 0.1.0
+Summary: Shot Quality models and rqSI inference on SkillCorner basketball open data
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: scipy
+Requires-Dist: scikit-learn
+Requires-Dist: xgboost
+Requires-Dist: pygam>=0.12
+Requires-Dist: matplotlib
+Requires-Dist: joblib
