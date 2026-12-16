@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from skillcorner_bb import plots
-from skillcorner_bb import skillcorner as sk
+from skillcorner_bb import skillcorner as skc
 from skillcorner_bb import sqmodel as sm
 
 
@@ -43,8 +43,8 @@ N_JOBS = 2
 SEED = 0
 
 # ---------------------------------------------------------------------------- data
-shots = sk.build_shot_table(DATA_ROOT, tracking=USE_TRACKING, cache_dir=CACHE_DIR)["shots"]
-fsets = sk.feature_sets(USE_TRACKING)
+shots = skc.build_shot_table(DATA_ROOT, tracking=USE_TRACKING, cache_dir=CACHE_DIR)["shots"]
+fsets = skc.feature_sets(USE_TRACKING)
 
 # ---------------------------------------------------------------------------- fit
 preds = {"skillcorner": shots["sq_skillcorner"].to_numpy(), "base_rate": sm.crossfit_base_rate(shots)}
